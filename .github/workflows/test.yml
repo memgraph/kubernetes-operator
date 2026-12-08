@@ -131,6 +131,14 @@ jobs:
       - name: Install Kind
         run: go install sigs.k8s.io/kind@v0.32.0
 
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
+        with:
+          version: v1.36.1
+
+      - name: Use a kubeconfig of this job's own
+        run: echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+
       - name: Run e2e tests against Kind
         # The Enterprise licence for the Memgraph HA cluster the suite boots comes from the licence step.
         env:
